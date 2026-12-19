@@ -1,0 +1,1310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Services | WebCraft Studio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #071426;
+    color: white;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+:root {
+    --blue: #36a4ff;
+    --cyan: #51e0dc;
+    --card: #10243c;
+    --muted: #a9bad0;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.background span {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .2;
+    animation: float 12s infinite alternate;
+}
+
+.background span:first-child {
+    background: #0876db;
+    top: -100px;
+    left: -100px;
+}
+
+.background span:last-child {
+    background: #00d4c8;
+    bottom: -120px;
+    right: -100px;
+}
+
+@keyframes float {
+    to {
+        transform: translate(100px, 100px);
+    }
+}
+
+/* NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(5,16,31,.95);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #1c3853;
+}
+
+nav {
+    width: 90%;
+    max-width: 1200px;
+    min-height: 75px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--blue);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: white;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+nav ul a {
+    color: #d6e4f3;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+nav ul a:hover,
+nav ul a.active {
+    color: var(--cyan);
+}
+
+.hire-btn {
+    padding: 11px 20px;
+    border-radius: 30px;
+    background: linear-gradient(100deg,var(--blue),var(--cyan));
+    color: #071426 !important;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.gradient {
+    background: linear-gradient(90deg,var(--blue),var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.primary {
+    background: linear-gradient(100deg,var(--blue),var(--cyan));
+    color: #071426;
+}
+
+.primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #36a4ff40;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+
+    background:
+    linear-gradient(120deg,rgba(7,20,38,.95),rgba(7,39,65,.78)),
+    url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1600")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero small {
+    letter-spacing: 3px;
+    color: var(--cyan);
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(40px,6vw,65px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    color: #c5d5e6;
+    font-size: 17px;
+}
+
+/* SECTION TITLES */
+
+section {
+    scroll-margin-top: 85px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: var(--muted);
+}
+
+/* SERVICES */
+
+.services-section {
+    padding: 85px 0;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: var(--card);
+    border: 1px solid #24415f;
+    border-radius: 17px;
+    padding: 30px;
+    transition: .4s;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    top: 0;
+    left: -100%;
+    background: linear-gradient(90deg,var(--blue),var(--cyan));
+    transition: .5s;
+}
+
+.service-card:hover::before {
+    left: 0;
+}
+
+.service-card:hover {
+    transform: translateY(-9px);
+    border-color: var(--cyan);
+    box-shadow: 0 15px 35px #0005;
+}
+
+.service-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 15px;
+    background: #173b5b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 14px;
+    min-height: 72px;
+}
+
+.service-card ul {
+    list-style: none;
+    margin: 20px 0;
+}
+
+.service-card li {
+    color: #d4e5f5;
+    margin: 9px 0;
+    font-size: 14px;
+}
+
+.service-card li::before {
+    content: "✓";
+    color: var(--cyan);
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.service-link {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--cyan);
+    background: none;
+    border: none;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.service-link:hover {
+    color: white;
+}
+
+/* WHY US */
+
+.why-section {
+    padding: 85px 0;
+    background: rgba(12,30,51,.65);
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.why-card {
+    text-align: center;
+    background: var(--card);
+    border: 1px solid #24415f;
+    padding: 28px 20px;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.why-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--cyan);
+}
+
+.why-card .icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.why-card h3 {
+    margin-bottom: 9px;
+}
+
+.why-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* PROCESS */
+
+.process-section {
+    padding: 85px 0;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.process-card {
+    background: var(--card);
+    padding: 27px;
+    border: 1px solid #24415f;
+    border-radius: 15px;
+}
+
+.number {
+    color: var(--cyan);
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.process-card h3 {
+    margin: 12px 0;
+}
+
+.process-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CTA */
+
+.cta {
+    padding: 75px 20px;
+    text-align: center;
+    background: linear-gradient(110deg,#116db1,#078e98);
+}
+
+.cta h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #e2f6ff;
+    margin-bottom: 25px;
+}
+
+/* CONTACT */
+
+.contact-section {
+    padding: 85px 0;
+}
+
+.contact-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.contact-text h2 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.contact-text p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.contact-form {
+    background: var(--card);
+    border: 1px solid #24415f;
+    padding: 30px;
+    border-radius: 17px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #31516f;
+    border-radius: 8px;
+    outline: none;
+    background: #091a2e;
+    color: white;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: var(--cyan);
+}
+
+.contact-form select option {
+    background: #10243c;
+}
+
+.contact-form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.contact-form button {
+    width: 100%;
+    border: none;
+    font-size: 16px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #040d19;
+    border-top: 1px solid #1b354e;
+    padding: 35px 0;
+    text-align: center;
+}
+
+footer p {
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.footer-links {
+    margin: 15px 0;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: var(--cyan);
+    margin: 0 12px;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background: #20d977;
+    color: #071426;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 29px;
+    z-index: 999;
+    box-shadow: 0 5px 25px #0008;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        box-shadow: 0 0 0 13px #20d97720;
+    }
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .8s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px) {
+    .services-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .why-grid,
+    .process-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .contact-box {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:650px) {
+    .menu-btn {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #08192c;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    .services-grid,
+    .why-grid,
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 390px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .section-title h2,
+    .contact-text h2 {
+        font-size: 29px;
+    }
+
+    .cta h2 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <span></span>
+    <span></span>
+</div>
+
+<!-- NAVIGATION -->
+
+<header>
+<nav>
+
+    <div class="logo">
+        WebCraft<span>Studio.</span>
+    </div>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+
+    <ul id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="wrk.html">Our Work</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="abut.html">About Us</a></li>
+        <li><a href="hire us.html" class="hire-btn">Hire Us</a></li>
+    </ul>
+
+</nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+
+        <small>WHAT WE OFFER</small>
+
+        <h1>
+            Professional Services
+            For Your <span class="gradient">Business.</span>
+        </h1>
+
+        <p>
+            We design modern, clean and responsive websites
+            that help businesses introduce their services,
+            display products and connect with customers.
+        </p>
+
+        <br>
+
+        <a href="#services" class="btn primary">
+            Explore Our Services ↓
+        </a>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services-section" id="services">
+
+<div class="container">
+
+    <div class="section-title reveal">
+        <h2>Our <span class="gradient">Website Design Services</span></h2>
+
+        <p>
+            Discover the website solutions we offer
+            for different businesses and organisations.
+        </p>
+    </div>
+
+    <div class="services-grid">
+
+        <!-- BUSINESS -->
+
+        <div class="service-card reveal">
+
+            <div class="service-icon">💼</div>
+
+            <h3>Business Websites</h3>
+
+            <p>
+                Give your business a professional online identity
+                where customers can learn about your company
+                and discover what you offer.
+            </p>
+
+            <ul>
+                <li>Professional homepage</li>
+                <li>About and services pages</li>
+                <li>Contact information</li>
+                <li>Business gallery</li>
+            </ul>
+
+            <button class="service-link" data-service="Business Website">
+                Request This Service ↗
+            </button>
+
+        </div>
+
+        <!-- ONLINE SHOP -->
+
+        <div class="service-card reveal">
+
+            <div class="service-icon">🛒</div>
+
+            <h3>Online Shopping Websites</h3>
+
+            <p>
+                Showcase your products through an attractive
+                online shop where customers can explore
+                products and place orders.
+            </p>
+
+            <ul>
+                <li>Product display pages</li>
+                <li>Shopping cart features</li>
+                <li>Product categories</li>
+                <li>Order enquiry options</li>
+            </ul>
+
+            <button class="service-link" data-service="Online Shopping Website">
+                Request This Service ↗
+            </button>
+
+        </div>
+
+        <!-- SCHOOL -->
+
+        <div class="service-card reveal">
+
+            <div class="service-icon">🎓</div>
+
+            <h3>School Websites</h3>
+
+            <p>
+                Help parents discover your school through
+                beautiful pages that present your academics,
+                facilities and admissions.
+            </p>
+
+            <ul>
+                <li>School homepage</li>
+                <li>Admissions page</li>
+                <li>Academics information</li>
+                <li>School photo gallery</li>
+            </ul>
+
+            <button class="service-link" data-service="School Website">
+                Request This Service ↗
+            </button>
+
+        </div>
+
+        <!-- RESTAURANT -->
+
+        <div class="service-card reveal">
+
+            <div class="service-icon">🍽️</div>
+
+            <h3>Restaurant Websites</h3>
+
+            <p>
+                Present your restaurant, meals and dining
+                experience through attractive food photography
+                and professional layouts.
+            </p>
+
+            <ul>
+                <li>Food menus</li>
+                <li>Restaurant gallery</li>
+                <li>Location information</li>
+                <li>Reservation enquiries</li>
+            </ul>
+
+            <button class="service-link" data-service="Restaurant Website">
+                Request This Service ↗
+            </button>
+
+        </div>
+
+        <!-- REAL ESTATE -->
+
+        <div class="service-card reveal">
+
+            <div class="service-icon">🏡</div>
+
+            <h3>Real Estate Websites</h3>
+
+            <p>
+                Help customers explore available properties
+                with professional house, land and apartment
+                presentation pages.
+            </p>
+
+            <ul>
+                <li>Property listings</li>
+                <li>Property photographs</li>
+                <li>Location information</li>
+                <li>Customer enquiries</li>
+            </ul>
+
+            <button class="service-link" data-service="Real Estate Website">
+                Request This Service ↗
+            </button>
+
+        </div>
+
+        <!-- SALON -->
+
+        <div class="service-card reveal">
+
+            <div class="service-icon">💇</div>
+
+            <h3>Salon & Beauty Websites</h3>
+
+            <p>
+                Present your beauty business with a stylish
+                website showing your services, treatments
+                and contact details.
+            </p>
+
+            <ul>
+                <li>Beauty service listings</li>
+                <li>Price information</li>
+                <li>Photo galleries</li>
+                <li>Booking enquiries</li>
+            </ul>
+
+            <button class="service-link" data-service="Salon and Beauty Website">
+                Request This Service ↗
+            </button>
+
+        </div>
+
+        <!-- PORTFOLIO -->
+
+        <div class="service-card reveal">
+
+            <div class="service-icon">🎨</div>
+
+            <h3>Personal Portfolio Websites</h3>
+
+            <p>
+                Build a professional online profile to present
+                your skills, experience, creative work
+                and achievements.
+            </p>
+
+            <ul>
+                <li>Personal introduction</li>
+                <li>Skills and experience</li>
+                <li>Project gallery</li>
+                <li>Contact information</li>
+            </ul>
+
+            <button class="service-link" data-service="Personal Portfolio Website">
+                Request This Service ↗
+            </button>
+
+        </div>
+
+        <!-- REDESIGN -->
+
+        <div class="service-card reveal">
+
+            <div class="service-icon">✨</div>
+
+            <h3>Website Redesign</h3>
+
+            <p>
+                Improve the appearance and usability
+                of an existing website with a fresh,
+                modern and organised design.
+            </p>
+
+            <ul>
+                <li>Modern layouts</li>
+                <li>Improved navigation</li>
+                <li>Updated colours and styles</li>
+                <li>Mobile responsiveness</li>
+            </ul>
+
+            <button class="service-link" data-service="Website Redesign">
+                Request This Service ↗
+            </button>
+
+        </div>
+
+        <!-- CUSTOM -->
+
+        <div class="service-card reveal">
+
+            <div class="service-icon">⚙️</div>
+
+            <h3>Custom Website Features</h3>
+
+            <p>
+                Add useful features to your website
+                according to your business needs
+                and project requirements.
+            </p>
+
+            <ul>
+                <li>Contact forms</li>
+                <li>Image galleries</li>
+                <li>Booking features</li>
+                <li>Interactive elements</li>
+            </ul>
+
+            <button class="service-link" data-service="Custom Website Features">
+                Request This Service ↗
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="why-section">
+
+<div class="container">
+
+    <div class="section-title reveal">
+
+        <h2>Why Choose <span class="gradient">WebCraft Studio?</span></h2>
+
+        <p>
+            We focus on making your website professional,
+            attractive and easy to use.
+        </p>
+
+    </div>
+
+    <div class="why-grid">
+
+        <div class="why-card reveal">
+            <div class="icon">🎨</div>
+            <h3>Clean Designs</h3>
+            <p>Beautiful layouts with organised content and attractive colours.</p>
+        </div>
+
+        <div class="why-card reveal">
+            <div class="icon">📱</div>
+            <h3>Mobile Friendly</h3>
+            <p>Responsive designs for phones, tablets and computers.</p>
+        </div>
+
+        <div class="why-card reveal">
+            <div class="icon">⚡</div>
+            <h3>Modern Features</h3>
+            <p>Useful website features that improve the customer experience.</p>
+        </div>
+
+        <div class="why-card reveal">
+            <div class="icon">🤝</div>
+            <h3>Customer Focus</h3>
+            <p>We discuss your requirements and work towards your vision.</p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- OUR PROCESS -->
+
+<section class="process-section">
+
+<div class="container">
+
+    <div class="section-title reveal">
+        <h2>How We <span class="gradient">Deliver Your Project</span></h2>
+        <p>Four simple steps towards your professional website.</p>
+    </div>
+
+    <div class="process-grid">
+
+        <div class="process-card reveal">
+            <div class="number">01</div>
+            <h3>Consultation</h3>
+            <p>Tell us about your business, your goals and the website you need.</p>
+        </div>
+
+        <div class="process-card reveal">
+            <div class="number">02</div>
+            <h3>Design Planning</h3>
+            <p>We plan the pages, colours, layout and features for your project.</p>
+        </div>
+
+        <div class="process-card reveal">
+            <div class="number">03</div>
+            <h3>Development</h3>
+            <p>We build your website and share it for review and feedback.</p>
+        </div>
+
+        <div class="process-card reveal">
+            <div class="number">04</div>
+            <h3>Website Launch</h3>
+            <p>After approval, we prepare your website for publishing online.</p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="cta">
+
+    <h2>Let's Build Your Business Online!</h2>
+
+    <p>
+        Your ideas deserve a beautiful website.
+        Tell us what you need and let's create something great.
+    </p>
+
+    <a href="#contact" class="btn primary">
+        Get Started Today ↗
+    </a>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-section" id="contact">
+
+<div class="container contact-box">
+
+    <div class="contact-text reveal">
+
+        <span class="gradient">LET'S WORK TOGETHER</span>
+
+        <h2>
+            Have a Business?
+            <span class="gradient">We Have a Website Solution.</span>
+        </h2>
+
+        <p>
+            Contact WebCraft Studio today.
+            Tell us about your business and the type
+            of website you would like us to create.
+        </p>
+
+        <p>📍 Uganda</p>
+        <p>💬 WhatsApp enquiries available</p>
+        <p>💻 Website design and development</p>
+
+    </div>
+
+    <form class="contact-form" id="contactForm">
+
+        <h2 style="margin-bottom:20px;">Request Our Services</h2>
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Your Full Name"
+            required
+        >
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Your Phone Number"
+            required
+        >
+
+        <input
+            type="text"
+            id="business"
+            placeholder="Your Business Name"
+            required
+        >
+
+        <select id="service" required>
+            <option value="">Select a Service</option>
+            <option>Business Website</option>
+            <option>Online Shopping Website</option>
+            <option>School Website</option>
+            <option>Restaurant Website</option>
+            <option>Real Estate Website</option>
+            <option>Salon and Beauty Website</option>
+            <option>Personal Portfolio Website</option>
+            <option>Website Redesign</option>
+            <option>Custom Website Features</option>
+            <option>Other</option>
+        </select>
+
+        <textarea
+            id="message"
+            placeholder="Tell us more about your project..."
+            required
+        ></textarea>
+
+        <button type="submit" class="btn primary">
+            Send Enquiry on WhatsApp ↗
+        </button>
+
+    </form>
+
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="logo">
+        WebCraft<span>Studio.</span>
+    </div>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="wrk.html">Our Work</a>
+        <a href="services.html">Services</a>
+        <a href="abut.html">About</a>
+    </div>
+
+    <p>© <span id="year"></span> WebCraft Studio. All Rights Reserved.</p>
+
+    <p>Creating professional digital experiences for businesses.</p>
+
+</footer>
+
+<!-- WHATSAPP BUTTON -->
+
+<a href="#" class="whatsapp" id="whatsappBtn" aria-label="WhatsApp">
+    ✆
+</a>
+
+<script>
+
+/* YOUR WHATSAPP NUMBER
+   Replace with your real number.
+   Uganda format: 256754448282
+*/
+
+const WHATSAPP_NUMBER = "256754448282";
+
+/* MOBILE MENU */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+
+    navLinks.classList.toggle("active");
+
+    menuBtn.textContent =
+        navLinks.classList.contains("active") ? "×" : "☰";
+
+});
+
+document.querySelectorAll("#navLinks a").forEach(link => {
+
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuBtn.textContent = "☰";
+    });
+
+});
+
+/* CHECK WHATSAPP NUMBER */
+
+function isValidWhatsAppNumber() {
+    return /^2567\d{8}$/.test(WHATSAPP_NUMBER);
+}
+
+/* SEND WHATSAPP MESSAGE */
+
+function sendWhatsApp(message) {
+
+    if (!isValidWhatsAppNumber()) {
+        alert("Please enter your real WhatsApp number in the JavaScript settings.");
+        return;
+    }
+
+    const url =
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.open(url, "_blank");
+
+}
+
+/* SERVICE REQUEST BUTTONS */
+
+document.querySelectorAll("[data-service]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const serviceName = button.dataset.service;
+
+        sendWhatsApp(
+            "Hello WebCraft Studio! I am interested in your " +
+            serviceName +
+            " service. Please tell me more about it."
+        );
+
+    });
+
+});
+
+/* CONTACT FORM */
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("name").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const business =
+        document.getElementById("business").value.trim();
+
+    const service =
+        document.getElementById("service").value;
+
+    const message =
+        document.getElementById("message").value.trim();
+
+    const enquiry =
+`Hello WebCraft Studio!
+
+I would like to request your website design services.
+
+Name: ${name}
+Phone: ${phone}
+Business: ${business}
+Service: ${service}
+
+Project details:
+${message}`;
+
+    sendWhatsApp(enquiry);
+
+});
+
+/* FLOATING WHATSAPP BUTTON */
+
+document.getElementById("whatsappBtn")
+.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    sendWhatsApp(
+        "Hello WebCraft Studio! I would like to know more about your website design services."
+    );
+
+});
+
+/* SCROLL ANIMATIONS */
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+/* COPYRIGHT YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>

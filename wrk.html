@@ -1,0 +1,927 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Work | WebCraft Studio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #071426;
+    color: white;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+:root {
+    --blue: #36a4ff;
+    --cyan: #51e0dc;
+    --card: #10243c;
+    --muted: #a9bad0;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.background span {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .2;
+    animation: float 12s infinite alternate;
+}
+
+.background span:first-child {
+    background: #0876db;
+    top: -100px;
+    left: -100px;
+}
+
+.background span:last-child {
+    background: #00d4c8;
+    bottom: -120px;
+    right: -100px;
+}
+
+@keyframes float {
+    to {
+        transform: translate(100px, 100px);
+    }
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5,16,31,.95);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #1c3853;
+}
+
+nav {
+    width: 90%;
+    max-width: 1200px;
+    min-height: 75px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--blue);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: white;
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: #d6e4f3;
+    transition: .3s;
+    font-weight: bold;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--cyan);
+}
+
+.hire-btn {
+    padding: 11px 20px;
+    border-radius: 30px;
+    background: linear-gradient(100deg,var(--blue),var(--cyan));
+    color: #071426 !important;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    background:
+    linear-gradient(120deg,rgba(7,20,38,.95),rgba(7,39,65,.75)),
+    url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero small {
+    color: var(--cyan);
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(40px,6vw,65px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.gradient {
+    background: linear-gradient(90deg,var(--blue),var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    color: #c5d5e6;
+    font-size: 17px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+    cursor: pointer;
+    border: none;
+}
+
+.primary {
+    background: linear-gradient(100deg,var(--blue),var(--cyan));
+    color: #071426;
+}
+
+.primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #36a4ff40;
+}
+
+/* INTRODUCTION */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.intro {
+    text-align: center;
+    padding: 65px 0 35px;
+}
+
+.intro h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.intro p {
+    color: var(--muted);
+}
+
+/* FILTERS */
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 35px 0 45px;
+}
+
+.filter-btn {
+    background: #10243c;
+    border: 1px solid #294661;
+    padding: 11px 22px;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: linear-gradient(100deg,var(--blue),var(--cyan));
+    color: #071426;
+    border-color: transparent;
+    font-weight: bold;
+}
+
+/* PROJECT CARDS */
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+    padding-bottom: 90px;
+}
+
+.project {
+    background: var(--card);
+    border: 1px solid #24415f;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.project:hover {
+    transform: translateY(-9px);
+    border-color: var(--cyan);
+    box-shadow: 0 15px 35px #0006;
+}
+
+.project-image {
+    position: relative;
+    overflow: hidden;
+    height: 225px;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+}
+
+.project:hover img {
+    transform: scale(1.08);
+}
+
+.project-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 6px 13px;
+    border-radius: 30px;
+    background: rgba(5,20,38,.9);
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.project-info {
+    padding: 22px;
+}
+
+.project-info h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.project-info p {
+    color: var(--muted);
+    font-size: 14px;
+    min-height: 68px;
+}
+
+.project-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.category {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.project-btn {
+    color: var(--cyan);
+    background: none;
+    border: 1px solid #36a4ff;
+    padding: 9px 13px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.project-btn:hover {
+    background: var(--blue);
+    color: #071426;
+}
+
+.project.hidden {
+    display: none;
+}
+
+.no-results {
+    display: none;
+    text-align: center;
+    color: var(--muted);
+    grid-column: 1/-1;
+}
+
+/* CTA */
+
+.cta {
+    padding: 70px 20px;
+    text-align: center;
+    background: linear-gradient(110deg,#116db1,#078e98);
+}
+
+.cta h2 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.cta p {
+    color: #e2f6ff;
+    margin-bottom: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #040d19;
+    border-top: 1px solid #1b354e;
+    padding: 35px 0;
+    text-align: center;
+}
+
+footer p {
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.footer-links {
+    margin: 15px 0;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: var(--cyan);
+    margin: 0 12px;
+}
+
+/* WHATSAPP FLOATING BUTTON */
+
+.whatsapp {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background: #20d977;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    text-decoration: none;
+    z-index: 200;
+    box-shadow: 0 5px 25px #0008;
+    transition: .3s;
+}
+
+.whatsapp:hover {
+    transform: scale(1.12);
+    background: #16bd65;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .work-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #08192c;
+        flex-direction: column;
+        padding: 25px;
+        text-align: center;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    .work-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 400px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .intro h2 {
+        font-size: 28px;
+    }
+
+    .cta h2 {
+        font-size: 28px;
+    }
+
+    .project-info p {
+        min-height: auto;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <span></span>
+    <span></span>
+</div>
+
+<!-- NAVIGATION -->
+
+<header>
+<nav>
+
+    <div class="logo">
+        WebCraft<span>Studio.</span>
+    </div>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+
+    <ul id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="wrk.html" class="active">Our Work</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="abut.html">About Us</a></li>
+        <li><a href="hire us.html" class="hire-btn">Hire Us</a></li>
+    </ul>
+
+</nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <small>OUR CREATIVE PORTFOLIO</small>
+
+        <h1>
+            Designs That Make
+            <span class="gradient">Businesses Stand Out.</span>
+        </h1>
+
+        <p>
+            Explore our website design concepts and discover
+            how we can transform your business ideas into
+            beautiful, professional online experiences.
+        </p>
+
+        <br>
+
+        <a href="#portfolio" class="btn primary">
+            Explore Our Projects ↓
+        </a>
+
+    </div>
+
+</section>
+
+<!-- PORTFOLIO -->
+
+<main id="portfolio">
+
+<div class="container">
+
+    <div class="intro reveal">
+
+        <h2>Explore Our <span class="gradient">Creative Work</span></h2>
+
+        <p>
+            Different businesses deserve different website experiences.
+            Explore the designs we can create for you.
+        </p>
+
+    </div>
+
+    <!-- FILTER BUTTONS -->
+
+    <div class="filters">
+
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="business">Business</button>
+        <button class="filter-btn" data-filter="shopping">Online Shops</button>
+        <button class="filter-btn" data-filter="education">Education</button>
+        <button class="filter-btn" data-filter="food">Restaurants</button>
+        <button class="filter-btn" data-filter="property">Real Estate</button>
+        <button class="filter-btn" data-filter="beauty">Beauty</button>
+
+    </div>
+
+    <!-- PROJECTS -->
+
+    <div class="work-grid">
+
+        <article class="project reveal" data-category="business">
+            <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900" alt="Business office">
+                <span class="project-tag">BUSINESS</span>
+            </div>
+            <div class="project-info">
+                <h3>Business Website</h3>
+                <p>A clean and professional website for companies that want to present their services online.</p>
+                <div class="project-footer">
+                    <span class="category">CORPORATE DESIGN</span>
+                    <button class="project-btn" data-project="Business Website">Request Similar ↗</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="project reveal" data-category="shopping">
+            <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900" alt="Fashion store">
+                <span class="project-tag">ONLINE SHOP</span>
+            </div>
+            <div class="project-info">
+                <h3>Fashion Store</h3>
+                <p>An attractive online store for clothes, shoes, handbags and fashion accessories.</p>
+                <div class="project-footer">
+                    <span class="category">E-COMMERCE</span>
+                    <button class="project-btn" data-project="Fashion Store">Request Similar ↗</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="project reveal" data-category="education">
+            <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900" alt="Students studying">
+                <span class="project-tag">EDUCATION</span>
+            </div>
+            <div class="project-info">
+                <h3>School Website</h3>
+                <p>Display school information, admissions, academic programmes and student activities.</p>
+                <div class="project-footer">
+                    <span class="category">SCHOOL DESIGN</span>
+                    <button class="project-btn" data-project="School Website">Request Similar ↗</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="project reveal" data-category="food">
+            <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900" alt="Restaurant interior">
+                <span class="project-tag">RESTAURANT</span>
+            </div>
+            <div class="project-info">
+                <h3>Restaurant Website</h3>
+                <p>Show your menu, food photography, restaurant location and customer contacts.</p>
+                <div class="project-footer">
+                    <span class="category">FOOD & DINING</span>
+                    <button class="project-btn" data-project="Restaurant Website">Request Similar ↗</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="project reveal" data-category="shopping">
+            <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=900" alt="Electronics">
+                <span class="project-tag">ONLINE SHOP</span>
+            </div>
+            <div class="project-info">
+                <h3>Electronics Store</h3>
+                <p>Display phones, laptops, accessories and other electronic products.</p>
+                <div class="project-footer">
+                    <span class="category">TECHNOLOGY</span>
+                    <button class="project-btn" data-project="Electronics Store">Request Similar ↗</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="project reveal" data-category="property">
+            <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900" alt="Luxury house">
+                <span class="project-tag">REAL ESTATE</span>
+            </div>
+            <div class="project-info">
+                <h3>Real Estate Website</h3>
+                <p>Showcase houses, land, apartments and property listings.</p>
+                <div class="project-footer">
+                    <span class="category">PROPERTY DESIGN</span>
+                    <button class="project-btn" data-project="Real Estate Website">Request Similar ↗</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="project reveal" data-category="beauty">
+            <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900" alt="Beauty salon">
+                <span class="project-tag">BEAUTY</span>
+            </div>
+            <div class="project-info">
+                <h3>Beauty Salon Website</h3>
+                <p>Promote salon services, beauty treatments, prices and booking enquiries.</p>
+                <div class="project-footer">
+                    <span class="category">BEAUTY DESIGN</span>
+                    <button class="project-btn" data-project="Beauty Salon Website">Request Similar ↗</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="project reveal" data-category="business">
+            <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900" alt="Travel destination">
+                <span class="project-tag">BUSINESS</span>
+            </div>
+            <div class="project-info">
+                <h3>Travel & Tourism Website</h3>
+                <p>Promote travel packages, destinations, accommodation and tour services.</p>
+                <div class="project-footer">
+                    <span class="category">TRAVEL DESIGN</span>
+                    <button class="project-btn" data-project="Travel Website">Request Similar ↗</button>
+                </div>
+            </div>
+        </article>
+
+        <div class="no-results" id="noResults">
+            No projects found in this category.
+        </div>
+
+    </div>
+
+</div>
+</main>
+
+<!-- CALL TO ACTION -->
+
+<section class="cta">
+
+    <h2>Your Business Deserves a Great Website!</h2>
+
+    <p>
+        Let us design a modern, clean and professional website
+        that helps your business stand out.
+    </p>
+
+    <a href="hire us.html" class="btn primary">
+        Start Your Website Project ↗
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="logo">
+        WebCraft<span>Studio.</span>
+    </div>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="wrk.html">Our Work</a>
+        <a href="services.html">Services</a>
+        <a href="abut.html">About Us</a>
+        <a href="hire us.html">Hire Us</a>
+    </div>
+
+    <p>
+        © <span id="year"></span> WebCraft Studio.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+
+<a href="https://wa.me/256754448282"
+   class="whatsapp"
+   id="whatsappBtn"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat with WebCraft Studio on WhatsApp">
+
+    ☎
+
+</a>
+
+<script>
+
+/* YOUR WHATSAPP CONTACT NUMBER */
+
+const WHATSAPP_NUMBER = "256754448282";
+
+/* WHATSAPP FUNCTION */
+
+function contactWhatsApp(projectName) {
+
+    const message =
+        "Hello WebCraft Studio! I have seen your " +
+        projectName +
+        " design. I would like a similar website for my business. Please tell me more.";
+
+    const url =
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.open(url, "_blank", "noopener,noreferrer");
+}
+
+/* MOBILE MENU */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+
+    navLinks.classList.toggle("active");
+
+    menuBtn.textContent =
+        navLinks.classList.contains("active") ? "×" : "☰";
+
+});
+
+document.querySelectorAll("#navLinks a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.classList.remove("active");
+        menuBtn.textContent = "☰";
+
+    });
+
+});
+
+/* PROJECT FILTERING */
+
+const filterButtons =
+    document.querySelectorAll(".filter-btn");
+
+const projects =
+    document.querySelectorAll(".project");
+
+const noResults =
+    document.getElementById("noResults");
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        filterButtons.forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+        button.classList.add("active");
+
+        const selected = button.dataset.filter;
+        let visibleCount = 0;
+
+        projects.forEach(project => {
+
+            const category = project.dataset.category;
+
+            const shouldShow =
+                selected === "all" || category === selected;
+
+            project.classList.toggle("hidden", !shouldShow);
+
+            if (shouldShow) {
+                visibleCount++;
+            }
+
+        });
+
+        noResults.style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    });
+
+});
+
+/* REQUEST SIMILAR WEBSITE BUTTONS */
+
+document.querySelectorAll("[data-project]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        contactWhatsApp(button.dataset.project);
+
+    });
+
+});
+
+/* FLOATING WHATSAPP BUTTON */
+
+document.getElementById("whatsappBtn").addEventListener("click", event => {
+
+    event.preventDefault();
+
+    contactWhatsApp("website design");
+
+});
+
+/* SCROLL REVEAL ANIMATION */
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+
+    observer.observe(element);
+
+});
+
+/* COPYRIGHT YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
+```

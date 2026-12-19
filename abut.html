@@ -1,0 +1,1167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Us | WebCraft Studio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #071426;
+    color: white;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+:root {
+    --blue: #36a4ff;
+    --cyan: #51e0dc;
+    --card: #10243c;
+    --muted: #a9bad0;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.background span {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .2;
+    animation: float 12s infinite alternate;
+}
+
+.background span:first-child {
+    background: #0876db;
+    top: -100px;
+    left: -100px;
+}
+
+.background span:last-child {
+    background: #00d4c8;
+    bottom: -120px;
+    right: -100px;
+}
+
+@keyframes float {
+    to {
+        transform: translate(100px, 100px);
+    }
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.gradient {
+    background: linear-gradient(90deg,var(--blue),var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(5,16,31,.95);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #1c3853;
+}
+
+nav {
+    width: 90%;
+    max-width: 1200px;
+    min-height: 75px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--blue);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: white;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: #d6e4f3;
+    font-weight: bold;
+    transition: .3s;
+}
+
+nav ul a:hover,
+nav ul a.active {
+    color: var(--cyan);
+}
+
+.hire-btn {
+    background: linear-gradient(100deg,var(--blue),var(--cyan));
+    padding: 11px 20px;
+    border-radius: 30px;
+    color: #071426 !important;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 9px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.primary {
+    background: linear-gradient(100deg,var(--blue),var(--cyan));
+    color: #071426;
+}
+
+.primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #36a4ff40;
+}
+
+.secondary {
+    border: 1px solid var(--blue);
+    color: white;
+    margin-left: 10px;
+}
+
+.secondary:hover {
+    background: #173b5b;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    padding: 80px 20px;
+
+    background:
+    linear-gradient(120deg,rgba(7,20,38,.95),rgba(7,39,65,.78)),
+    url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1600")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero small {
+    letter-spacing: 3px;
+    color: var(--cyan);
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(40px,6vw,65px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.hero p {
+    color: #c5d5e6;
+    font-size: 17px;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* SECTION TITLES */
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: var(--muted);
+}
+
+/* WHO WE ARE */
+
+.about-section {
+    padding: 90px 0;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.about-image {
+    position: relative;
+}
+
+.about-image img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 1px solid #31516f;
+    box-shadow: 0 20px 50px #0007;
+}
+
+.image-label {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background: rgba(5,16,31,.9);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #31516f;
+}
+
+.image-label strong {
+    color: var(--cyan);
+    display: block;
+    font-size: 17px;
+}
+
+.about-text small {
+    color: var(--cyan);
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.about-text h2 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin: 15px 0 20px;
+}
+
+.about-text p {
+    color: var(--muted);
+    margin-bottom: 17px;
+}
+
+.check-item {
+    margin: 13px 0;
+    color: #e0edf8;
+    font-weight: bold;
+}
+
+.check-item span {
+    color: var(--cyan);
+    margin-right: 10px;
+}
+
+/* MISSION AND VISION */
+
+.mission-section {
+    padding: 80px 0;
+    background: rgba(12,30,51,.65);
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.mission-card {
+    background: var(--card);
+    border: 1px solid #24415f;
+    border-radius: 18px;
+    padding: 35px;
+    transition: .3s;
+}
+
+.mission-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--cyan);
+}
+
+.mission-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.mission-card h3 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.mission-card p {
+    color: var(--muted);
+}
+
+/* CORE VALUES */
+
+.values-section {
+    padding: 90px 0;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.value-card {
+    text-align: center;
+    background: var(--card);
+    border: 1px solid #24415f;
+    padding: 30px 23px;
+    border-radius: 16px;
+    transition: .3s;
+}
+
+.value-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--cyan);
+}
+
+.value-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto auto 18px;
+    font-size: 32px;
+    background: #173b5b;
+}
+
+.value-card h3 {
+    margin-bottom: 10px;
+}
+
+.value-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* WHAT WE DO */
+
+.work-section {
+    padding: 85px 0;
+    background: rgba(12,30,51,.65);
+}
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 24px;
+}
+
+.work-card {
+    background: var(--card);
+    border: 1px solid #24415f;
+    overflow: hidden;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.work-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--blue);
+}
+
+.work-card img {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.work-card:hover img {
+    transform: scale(1.04);
+}
+
+.work-info {
+    padding: 23px;
+}
+
+.work-info h3 {
+    margin-bottom: 9px;
+}
+
+.work-info p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* OUR APPROACH */
+
+.approach-section {
+    padding: 90px 0;
+}
+
+.approach-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.approach-card {
+    background: var(--card);
+    border: 1px solid #24415f;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.step-number {
+    color: var(--cyan);
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.approach-card h3 {
+    margin: 12px 0;
+}
+
+.approach-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CTA */
+
+.cta {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(110deg,#116db1,#078e98);
+}
+
+.cta h2 {
+    font-size: 36px;
+    margin-bottom: 13px;
+}
+
+.cta p {
+    color: #e2f6ff;
+    margin-bottom: 26px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #040d19;
+    border-top: 1px solid #1b354e;
+    padding: 35px 0;
+    text-align: center;
+}
+
+footer p {
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.footer-links {
+    margin: 16px 0;
+}
+
+.footer-links a {
+    margin: 0 12px;
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+/* WHATSAPP BUTTON */
+
+.whatsapp {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background: #20d977;
+    color: #071426;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 29px;
+    text-decoration: none;
+    z-index: 999;
+    box-shadow: 0 5px 25px #0008;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        box-shadow: 0 0 0 13px #20d97720;
+    }
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .8s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .values-grid,
+    .work-grid,
+    .approach-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px) {
+    .menu-btn {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #08192c;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    .mission-grid,
+    .values-grid,
+    .work-grid,
+    .approach-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 400px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .section-title h2,
+    .about-text h2,
+    .cta h2 {
+        font-size: 29px;
+    }
+
+    .about-image img {
+        height: 300px;
+    }
+
+    .secondary {
+        margin: 12px 0 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <span></span>
+    <span></span>
+</div>
+
+<!-- HEADER -->
+
+<header>
+<nav>
+
+    <div class="logo">
+        WebCraft<span>Studio.</span>
+    </div>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+
+    <ul id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="wrk.html">Our Work</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="abut.html" class="active">About Us</a></li>
+        <li><a href="hire us.html" class="hire-btn">Hire Us</a></li>
+    </ul>
+
+</nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <small>GET TO KNOW WEBCRAFT STUDIO</small>
+
+        <h1>
+            We Turn Business Ideas Into
+            <span class="gradient">Digital Experiences.</span>
+        </h1>
+
+        <p>
+            We are passionate about creating clean,
+            modern and professional websites that help
+            businesses build their presence online.
+        </p>
+
+        <br>
+
+        <a href="abut.html" class="btn primary">
+            Discover Our Story ↓
+        </a>
+
+    </div>
+
+</section>
+
+<!-- WHO WE ARE -->
+
+<section class="about-section" id="who-we-are">
+
+<div class="container about-grid">
+
+    <div class="about-image reveal">
+
+        <img
+        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000"
+        alt="Web designer working on a computer">
+
+        <div class="image-label">
+            <strong>WebCraft Studio</strong>
+            <span>Creative Website Design & Development</span>
+        </div>
+
+    </div>
+
+    <div class="about-text reveal">
+
+        <small>WHO WE ARE</small>
+
+        <h2>
+            Creating Digital Solutions
+            That Help <span class="gradient">Businesses Grow.</span>
+        </h2>
+
+        <p>
+            Welcome to WebCraft Studio, your website design
+            partner for creating beautiful and professional
+            online experiences.
+        </p>
+
+        <p>
+            We believe a website is more than just a collection
+            of pages. It is an opportunity for a business to
+            introduce itself, showcase its products and services,
+            and connect with potential customers.
+        </p>
+
+        <p>
+            Our goal is to turn your ideas into attractive,
+            organised and user-friendly websites that represent
+            your business professionally.
+        </p>
+
+        <div class="check-item">
+            <span>✓</span> Creative and modern designs
+        </div>
+
+        <div class="check-item">
+            <span>✓</span> Mobile-friendly websites
+        </div>
+
+        <div class="check-item">
+            <span>✓</span> Business-focused solutions
+        </div>
+
+        <div class="check-item">
+            <span>✓</span> Attention to project requirements
+        </div>
+
+        <br>
+
+        <a href="services.html" class="btn primary">
+            Explore Our Services ↗
+        </a>
+
+    </div>
+
+</div>
+</section>
+
+<!-- MISSION AND VISION -->
+
+<section class="mission-section">
+
+<div class="container">
+
+    <div class="section-title reveal">
+        <h2>Our <span class="gradient">Mission & Vision</span></h2>
+
+        <p>
+            What drives us and what we hope to achieve
+            through our website design services.
+        </p>
+    </div>
+
+    <div class="mission-grid">
+
+        <div class="mission-card reveal">
+
+            <div class="mission-icon">🎯</div>
+
+            <h3>Our Mission</h3>
+
+            <p>
+                Our mission is to help businesses establish
+                a professional online presence by creating
+                attractive, accessible and user-friendly websites
+                that communicate their value to customers.
+            </p>
+
+        </div>
+
+        <div class="mission-card reveal">
+
+            <div class="mission-icon">🌍</div>
+
+            <h3>Our Vision</h3>
+
+            <p>
+                Our vision is to make professional website
+                design accessible to businesses of different
+                sizes, helping more brands share their ideas,
+                products and services with the world.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- CORE VALUES -->
+
+<section class="values-section">
+
+<div class="container">
+
+    <div class="section-title reveal">
+
+        <h2>Our <span class="gradient">Core Values</span></h2>
+
+        <p>
+            The principles that guide our work and
+            the way we serve our customers.
+        </p>
+
+    </div>
+
+    <div class="values-grid">
+
+        <div class="value-card reveal">
+            <div class="value-icon">🎨</div>
+            <h3>Creativity</h3>
+            <p>
+                We value creative ideas and thoughtful
+                design that give every website its own identity.
+            </p>
+        </div>
+
+        <div class="value-card reveal">
+            <div class="value-icon">⭐</div>
+            <h3>Quality</h3>
+            <p>
+                We pay attention to layouts, presentation,
+                usability and the details that matter.
+            </p>
+        </div>
+
+        <div class="value-card reveal">
+            <div class="value-icon">🤝</div>
+            <h3>Trust</h3>
+            <p>
+                We value honest communication and clear
+                expectations throughout each project.
+            </p>
+        </div>
+
+        <div class="value-card reveal">
+            <div class="value-icon">💡</div>
+            <h3>Innovation</h3>
+            <p>
+                We explore useful ideas and modern web
+                features to improve website experiences.
+            </p>
+        </div>
+
+        <div class="value-card reveal">
+            <div class="value-icon">📱</div>
+            <h3>Accessibility</h3>
+            <p>
+                We aim to create websites that are easy
+                to navigate across different devices.
+            </p>
+        </div>
+
+        <div class="value-card reveal">
+            <div class="value-icon">❤️</div>
+            <h3>Customer Focus</h3>
+            <p>
+                We listen to customer needs and aim
+                to create websites that reflect their goals.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- WHAT WE DO -->
+
+<section class="work-section">
+
+<div class="container">
+
+    <div class="section-title reveal">
+
+        <h2>What We <span class="gradient">Create</span></h2>
+
+        <p>
+            We provide different website design solutions
+            to meet the needs of different businesses.
+        </p>
+
+    </div>
+
+    <div class="work-grid">
+
+        <div class="work-card reveal">
+            <img
+            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800"
+            alt="Fashion store">
+
+            <div class="work-info">
+                <h3>Online Shopping Websites</h3>
+                <p>
+                    Beautiful online stores for displaying
+                    products and receiving customer enquiries.
+                </p>
+            </div>
+        </div>
+
+        <div class="work-card reveal">
+            <img
+            src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800"
+            alt="Education">
+
+            <div class="work-info">
+                <h3>School Websites</h3>
+                <p>
+                    Professional educational websites
+                    featuring academics and admissions.
+                </p>
+            </div>
+        </div>
+
+        <div class="work-card reveal">
+            <img
+            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800"
+            alt="Restaurant">
+
+            <div class="work-info">
+                <h3>Restaurant Websites</h3>
+                <p>
+                    Attractive food and restaurant pages
+                    with menus and contact information.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:35px;" class="reveal">
+
+        <a href="work.html" class="btn primary">
+            See Our Work ↗
+        </a>
+
+    </div>
+
+</div>
+</section>
+
+<!-- OUR APPROACH -->
+
+<section class="approach-section">
+
+<div class="container">
+
+    <div class="section-title reveal">
+
+        <h2>How We Work <span class="gradient">With You</span></h2>
+
+        <p>
+            Every website starts with an idea.
+            Here is how we turn your idea into a website.
+        </p>
+
+    </div>
+
+    <div class="approach-grid">
+
+        <div class="approach-card reveal">
+            <div class="step-number">01</div>
+            <h3>We Listen</h3>
+            <p>
+                We learn about your business,
+                your audience and your requirements.
+            </p>
+        </div>
+
+        <div class="approach-card reveal">
+            <div class="step-number">02</div>
+            <h3>We Plan</h3>
+            <p>
+                We organise the pages, design direction,
+                colours and important features.
+            </p>
+        </div>
+
+        <div class="approach-card reveal">
+            <div class="step-number">03</div>
+            <h3>We Design</h3>
+            <p>
+                We build your website and give you
+                an opportunity to review the work.
+            </p>
+        </div>
+
+        <div class="approach-card reveal">
+            <div class="step-number">04</div>
+            <h3>We Launch</h3>
+            <p>
+                After approval, we help prepare
+                your website for publishing online.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+    <h2>Your Business Deserves to Be Seen Online!</h2>
+
+    <p>
+        Let us help you create a clean, attractive
+        and professional website for your business.
+    </p>
+
+    <a href="index.html#contact" class="btn primary">
+        Work With Us Today ↗
+    </a>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="logo">
+        WebCraft<span>Studio.</span>
+    </div>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="wrk.html">Our Work</a>
+        <a href="services.html">Services</a>
+        <a href="abut.html">About Us</a>
+    </div>
+
+    <p>
+        © <span id="year"></span> WebCraft Studio.
+        All Rights Reserved.
+    </p>
+
+    <p>Creating professional digital experiences for businesses.</p>
+
+</footer>
+
+<!-- WHATSAPP BUTTON -->
+
+<a href="#" class="whatsapp" id="whatsappBtn"
+aria-label="Contact WebCraft Studio on WhatsApp">
+    ✆
+</a>
+
+<script>
+
+/* SET YOUR REAL WHATSAPP NUMBER */
+
+const WHATSAPP_NUMBER = "256754448282";
+
+/* MOBILE MENU */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+
+    navLinks.classList.toggle("active");
+
+    menuBtn.textContent =
+        navLinks.classList.contains("active") ? "×" : "☰";
+
+});
+
+document.querySelectorAll("#navLinks a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.classList.remove("active");
+        menuBtn.textContent = "☰";
+
+    });
+
+});
+
+/* WHATSAPP */
+
+document.getElementById("whatsappBtn")
+.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    if (!/^2567\d{8}$/.test(WHATSAPP_NUMBER)) {
+
+        alert("Please enter your correct WhatsApp number in the JavaScript settings.");
+
+        return;
+    }
+
+    const message =
+        "Hello WebCraft Studio! I have visited your About Us page and would like to know more about your website design services.";
+
+    const url =
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.open(url, "_blank");
+
+});
+
+/* SCROLL ANIMATIONS */
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+
+    observer.observe(element);
+
+});
+
+/* COPYRIGHT YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
